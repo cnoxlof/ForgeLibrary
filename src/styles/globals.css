@@ -1,0 +1,119 @@
+@import "tailwindcss";
+@config "../../tailwind.config.js";
+/* ForgeLibrary design tokens — monochrome default, accent customizable via --accent */
+@layer base {
+  :root {
+    /* surfaces */
+    --bg: #0D0D0F;
+    --surface: #131316;
+    --elevated: #19191D;
+    --hover: #222226;
+    --border: #29292E;
+    --border-subtle: #1F1F24;
+
+    /* text */
+    --text: #F5F5F5;
+    --text-secondary: #A0A0A8;
+    --text-muted: #686870;
+
+    /* accent (restrained) */
+    --accent: #7C6FE6;
+    --accent-soft: rgba(124, 111, 230, 0.14);
+    --accent-border: rgba(124, 111, 230, 0.35);
+    --accent-text: #A99DFF;
+
+    /* status */
+    --success: #5BB58A;
+    --warning: #D8A657;
+    --error: #D2726A;
+
+    /* typography */
+    --font-sans: "Inter", "SF Pro Text", system-ui, -apple-system, sans-serif;
+
+    /* radius */
+    --radius: 8px;
+  }
+
+  * {
+    border-color: var(--border);
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--accent-soft);
+    color: var(--text);
+  }
+
+  /* Scrollbars — subtle, desktop-app feel */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--hover);
+    border-radius: 6px;
+    border: 2px solid var(--bg);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--border);
+  }
+
+  /* focus ring uses accent subtly */
+  :focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--bg), 0 0 0 3.5px var(--accent-border);
+    border-radius: 4px;
+  }
+
+  input,
+  textarea,
+  select,
+  button {
+    font: inherit;
+  }
+}
+
+@layer components {
+  .surface {
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
+  .elevated {
+    background: var(--elevated);
+    border: 1px solid var(--border);
+  }
+  .text-secondary {
+    color: var(--text-secondary);
+  }
+  .text-muted {
+    color: var(--text-muted);
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
